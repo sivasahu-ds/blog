@@ -24,17 +24,16 @@ function parseMarkdown(markdown) {
     // Links
     html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
     
-    // Unordered lists
-    html = html.replace(/^\* (.+)$/gim, '<li>$1</li>');
-    html = html.replace(/(<li>.*<\/li>)/s, '<ul>$1</ul>');
+    // Unordered lists - wrap consecutive list items
+    html = html.replace(/((?:<li>.*<\/li>\n?)+)/gm, '<ul>$1</ul>');
     
     // Blockquotes
     html = html.replace(/^> (.+)$/gim, '<blockquote>$1</blockquote>');
     
-    // Paragraphs
+    // Paragraphs - only wrap text that doesn't contain HTML tags
     html = html.split('\n\n').map(para => {
         para = para.trim();
-        if (para && !para.startsWith('<')) {
+        if (para && !/<[^>]+>/.test(para)) {
             return '<p>' + para + '</p>';
         }
         return para;
