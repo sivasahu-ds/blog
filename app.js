@@ -24,7 +24,10 @@ function parseMarkdown(markdown) {
     // Links
     html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
     
-    // Unordered lists - wrap consecutive list items
+    // Unordered lists
+    html = html.replace(/^\* (.+)$/gim, '<li>$1</li>');
+    html = html.replace(/^- (.+)$/gim, '<li>$1</li>');
+    // Wrap consecutive list items
     html = html.replace(/((?:<li>.*<\/li>\n?)+)/gm, '<ul>$1</ul>');
     
     // Blockquotes
