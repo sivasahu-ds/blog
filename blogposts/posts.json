@@ -1,0 +1,14 @@
+[
+    {
+        "title": "Getting Started with Web Development",
+        "file": "getting-started.md"
+    },
+    {
+        "title": "Introduction to JavaScript",
+        "file": "intro-to-javascript.md"
+    },
+    {
+        "title": "CSS Best Practices",
+        "file": "css-best-practices.md"
+    }
+]
